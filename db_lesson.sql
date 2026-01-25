@@ -1,4 +1,4 @@
-Q1
+-- Q1
 CREATE TABLE departments (
 department_id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
 name VARCHAR(20) NOT NULL,
@@ -6,10 +6,10 @@ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NULL,
 updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NULL ON UPDATE CURRENT_TIMESTAMP
 );
 
-Q2
+-- Q2
 ALTER TABLE people ADD department_id INT unsigned NULL AFTER email;
 
-Q3
+-- Q3
 INSERT INTO departments (name) VALUES
 ('営業'),
 ('開発'),
@@ -43,13 +43,13 @@ INSERT INTO reports (person_id, content) VALUES
 (90, '日報20_aaaaa')
 ;
 
-Q4
+-- Q4
 UPDATE people SET department_id = 2 WHERE department_id IS NULL;
 
-Q5
+-- Q5
 SELECT name, age FROM people WHERE gender = 1 ORDER BY age DESC;
 
-Q6
+-- Q6
 SELECT
   `name`, `email`, `age`
 FROM
@@ -59,21 +59,23 @@ WHERE
 ORDER BY
   `created_at`;
 
+/*
 people テーブルの department_id カラムの値が1になっているレコードを
 created_at カラムの値の昇順に並び替え
 name・email・age カラムを取得
+*/
 
-Q7
+-- Q7
 SELECT name FROM people WHERE (gender = 2 AND age BETWEEN 20 AND 29) OR (gender = 1 AND age BETWEEN 40 AND 49);
 
-Q8
+-- Q8
 SELECT * FROM people WHERE department_id = 1 ORDER BY age;
 
-Q9
+-- Q9
 SELECT AVG(age) AS average_age FROM people WHERE gender = 2;
 
-Q10
+-- Q10
 SELECT departments.name, people.name, reports.content FROM departments INNER JOIN people USING (department_id) INNER JOIN reports USING (person_id);
 
-Q11
+-- Q11
 SELECT name FROM people LEFT OUTER JOIN reports USING (person_id) WHERE content IS NULL;
